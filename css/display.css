@@ -1,0 +1,307 @@
+/*
+ * 表示画面
+ * 1つの列の中に「部門名 → 上位3名のまとまり → 4位以下」を縦に並べる。
+ * 上位3名と4位以下は、同じ左端・右端・書体でつなげる。
+ * 文字の大きさは画面の幅と高さに合わせて伸び縮みする（rem 基準）。
+ */
+
+html {
+  font-size: clamp(13px, min(0.84vw, 1.5vh), 26px);
+}
+html, body { min-height: 100%; }
+
+.display-page {
+  color: var(--ivory);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+.display-page.hide-cursor { cursor: none; }
+
+/* ---------- 上部 ---------- */
+.top { padding: 2.25rem 2.5rem 0; }
+.top-inner {
+  max-width: 79rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 0.9rem; margin: 0; white-space: nowrap; }
+.brand-event { font-family: var(--mincho); font-weight: 800; font-size: 1.375rem; letter-spacing: 0.08em; }
+.brand-sub { font-size: 0.9375rem; font-weight: 500; color: var(--ivory-3); letter-spacing: 0.12em; }
+
+.tabs ul { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.tab {
+  position: relative;
+  display: block;
+  padding: 1.1rem 1rem 1.15rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ivory-3);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms var(--ease);
+}
+.tab:hover { color: var(--ivory-2); }
+.tab:active { opacity: 0.7; }
+.tab:focus-visible { outline: 2px solid var(--ivory-2); outline-offset: -4px; border-radius: 4px; }
+.tab.is-active { color: var(--ivory); font-weight: 700; }
+/* 選択中の印：下線（次の切り替えまでの残り時間が金で伸びる） */
+.tab .bar {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.tab .bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: fill var(--dur, 28s) linear forwards;
+}
+.tab .bar.is-still i { animation: none; transform: scaleX(1); }
+@keyframes fill { to { transform: scaleX(1); } }
+
+.status {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ivory-3);
+  white-space: nowrap;
+}
+.status-dot { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--ivory-3); }
+.status-dot.is-live { background: var(--ok); }
+.status-dot.is-wait { background: var(--warn); }
+.clock { margin-left: 0.75rem; font-size: 0.9375rem; font-weight: 500; color: var(--ivory-3); }
+
+/* ---------- ランキング ---------- */
+.board { max-width: 84rem; margin: 0 auto; padding: 2.75rem 2.5rem 2rem; }
+.board-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.genre-title { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: 2.75rem; line-height: 1.2; letter-spacing: 0.06em; }
+.genre-note { margin: 0; font-size: 1.0625rem; font-weight: 500; color: var(--ivory-2); }
+
+/* 上位3名：1つの帯として並べ、1位の枠だけ少し広く・少し大きく */
+.podium {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr 1fr;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.place {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 2rem 2.1rem;
+}
+.place + .place { border-left: 1px solid var(--line); }
+.place::before {                  /* 金・銀・銅の細い線（上辺） */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: transparent;
+}
+.place.m1::before { background: var(--gold); }
+.place.m2::before { background: var(--silver); opacity: 0.8; }
+.place.m3::before { background: var(--bronze); opacity: 0.8; }
+.place.is-first { background: rgba(241, 235, 220, 0.035); }
+
+.place-rank { display: flex; align-items: center; gap: 0.6rem; font-size: 1rem; }
+.place-rank .medal { font-size: 1rem; }
+.place-label { font-size: 0.875rem; font-weight: 500; color: var(--ivory-3); letter-spacing: 0.06em; }
+.place-name {
+  margin: 1.1rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.place-chips { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.35rem 0 0; }
+.place-chips .num { font-size: 2.375rem; font-weight: 700; line-height: 1.15; }
+.unit { font-size: 1rem; font-weight: 500; color: var(--ivory-2); }
+
+.place.is-first .place-rank .medal { font-size: 1.15rem; }
+.place.is-first .place-name { font-size: 2.5rem; }
+.place.is-first .place-chips .num { font-size: 3rem; }
+
+.place.is-open .place-name { color: var(--ivory-3); font-weight: 500; }
+
+/* 4位以下：上位3名と同じ左右の余白でそろえる */
+.list {
+  --row: 3.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  height: var(--row);
+  padding: 0 2rem;
+}
+.row:nth-child(even) { background: rgba(241, 235, 220, 0.03); }
+.row-rank { font-size: 1.375rem; font-weight: 500; color: var(--ivory-3); }
+.row-name { font-size: 1.5rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-chips { display: flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; }
+.row-chips .num { font-size: 1.625rem; font-weight: 700; }
+.row-chips .unit { font-size: 0.875rem; color: var(--ivory-3); }
+.row.is-open .row-name { color: var(--ivory-3); }
+.list.is-dense { --row: 2.75rem; }
+.list.is-dense .row-name { font-size: 1.25rem; }
+.list.is-dense .row-chips .num { font-size: 1.375rem; }
+
+/* 演出のあと、その人の行をしばらく淡く示す */
+.is-hit { animation: hit 6s var(--ease) both; }
+@keyframes hit {
+  0%, 40% { background-color: rgba(207, 174, 102, 0.16); }
+  100% { background-color: rgba(207, 174, 102, 0); }
+}
+
+.empty { margin: 2.25rem 0 0; padding: 3rem 0; border-top: 1px solid var(--line-strong); font-size: 1.375rem; color: var(--ivory-2); }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--ivory-3);
+}
+
+/* ---------- 部門の切り替え（短いフェード） ---------- */
+.enter-item, .place, .row { transition: opacity 200ms var(--ease); }
+.board.is-leaving .enter-item,
+.board.is-leaving .place,
+.board.is-leaving .row { opacity: 0; }
+.board.is-entering .enter-item,
+.board.is-entering .place,
+.board.is-entering .row {
+  animation: appear 420ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- ランクインのお知らせ ---------- */
+.announce {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--green) var(--grain);
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+.announce.is-in { opacity: 1; }
+.announce.is-out { opacity: 0; transition-duration: 400ms; }
+.announce-inner {
+  width: min(64rem, 100%);
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-strong);
+  transform: translateY(12px);
+  transition: transform 480ms var(--ease);
+}
+.announce.is-in .announce-inner { transform: none; }
+.announce.is-record .announce-inner { border-top-color: var(--gold); }
+
+.ann-eyebrow { display: flex; align-items: baseline; gap: 1.25rem; margin: 0; font-size: 1.375rem; font-weight: 500; color: var(--ivory-2); }
+.ann-kind { font-weight: 700; color: var(--ivory); }
+.announce.is-record .ann-kind { color: var(--gold); }
+.ann-main { display: flex; align-items: center; gap: 1.75rem; margin-top: 1.75rem; min-width: 0; }
+.ann-medal { font-size: 1.9rem; }
+.ann-name {
+  margin: 0;
+  min-width: 0;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ann-san { font-size: 0.4em; font-weight: 500; margin-left: 0.5em; color: var(--ivory-2); }
+.ann-chips { display: flex; align-items: baseline; gap: 0.6rem; margin: 1rem 0 0; }
+.ann-chips .num { font-size: 4rem; font-weight: 700; line-height: 1.1; }
+.ann-unit { font-size: 1.5rem; color: var(--ivory-2); }
+
+/* ---------- スマートフォン ---------- */
+@media (max-width: 760px) {
+  html { font-size: 15px; }
+  .top { padding: 0.75rem 1rem 0; }
+  .top-inner { grid-template-columns: 1fr auto; gap: 0 1rem; min-height: 0; }
+  .brand-event { font-size: 1.125rem; }
+  .brand-sub { font-size: 0.8125rem; }
+  .status { font-size: 0.75rem; }
+  .clock { display: none; }
+  .brand { grid-row: 1; grid-column: 1; }
+  .status { grid-row: 1; grid-column: 2; }
+  .tabs { grid-row: 2; grid-column: 1 / -1; margin: 0 -0.5rem; }
+  .tabs ul { justify-content: space-between; gap: 0; }
+  .tab { padding: 0.85rem 0.5rem 0.9rem; font-size: 0.875rem; }
+  .tab .bar { left: 0.5rem; right: 0.5rem; }
+
+  .board { padding: 1.5rem 1rem 2rem; }
+  .board-head { flex-direction: column; gap: 0.25rem; }
+  .genre-title { font-size: 1.75rem; }
+  .genre-note { font-size: 0.875rem; }
+
+  .podium { grid-template-columns: 1fr; margin-top: 1.25rem; }
+  .place { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.85rem; padding: 1rem 0.25rem; }
+  .place + .place { border-left: 0; border-top: 1px solid var(--line); }
+  .place::before { right: auto; width: 2.5rem; }
+  .place.is-first { background: transparent; padding: 1.25rem 0.25rem; }
+  .place-label { display: none; }
+  .place-name { margin: 0; font-size: 1.125rem; }
+  .place-chips { margin: 0; }
+  .place-chips .num { font-size: 1.25rem; }
+  .place.is-first .place-name { font-size: 1.375rem; }
+  .place.is-first .place-chips .num { font-size: 1.5rem; }
+  .place .unit { font-size: 0.75rem; }
+
+  .list { margin-top: 0.5rem; }
+  .row, .list.is-dense .row { --row: 3rem; grid-template-columns: 2.2rem minmax(0, 1fr) auto; column-gap: 0.85rem; padding: 0 0.25rem; height: 3rem; }
+  .row-rank { font-size: 0.9375rem; text-align: center; }
+  .row-name, .list.is-dense .row-name { font-size: 1rem; }
+  .row-chips .num, .list.is-dense .row-chips .num { font-size: 1.0625rem; }
+
+  .foot { flex-direction: column; gap: 0.25rem; font-size: 0.75rem; }
+
+  .ann-eyebrow { font-size: 1rem; }
+  .ann-main { gap: 1rem; }
+  .ann-medal { font-size: 1.2rem; }
+  .ann-name { font-size: 2.25rem; }
+  .ann-chips .num { font-size: 2.25rem; }
+  .ann-unit { font-size: 1rem; }
+}
+
+/* 大画面で高さが足りないとき（横長すぎる画面）は行を詰める */
+@media (min-width: 761px) and (max-aspect-ratio: 4/3) {
+  .list { --row: 3.25rem; }
+}

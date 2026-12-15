@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12372b">
+  <title>ランキング</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%2312372b%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225.5%22 fill=%22%23cfae66%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/display.css">
+</head>
+<body class="display-page felt-surface">
+  <header class="top">
+    <div class="top-inner">
+      <p class="brand"><span class="brand-event" id="eventName"></span><span class="brand-sub">ランキング</span></p>
+      <nav class="tabs" aria-label="部門の切り替え"><ul id="genreIndex"></ul></nav>
+      <p class="status" aria-live="polite">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">接続しています</span>
+        <time class="clock num" id="clock">--:--</time>
+      </p>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <div class="board-head enter-item">
+      <h1 class="genre-title" id="genreTitle"></h1>
+      <p class="genre-note" id="genreNote"></p>
+    </div>
+    <ol class="podium" id="podium" aria-label="上位3名"></ol>
+    <ol class="list" id="rows" aria-label="4位以下"></ol>
+    <p class="empty enter-item" id="empty" hidden></p>
+    <footer class="foot">
+      <span>同じ枚数は同じ順位です</span>
+      <span class="demo" id="demoFlag" hidden>デモ表示中（サンプルの記録です）</span>
+    </footer>
+  </main>
+
+  <div class="announce" id="announce" hidden>
+    <div class="announce-inner">
+      <p class="ann-eyebrow"><span id="annGenre"></span><span class="ann-kind" id="annKicker"></span></p>
+      <div class="ann-main">
+        <span class="medal ann-medal" id="annMedal"></span>
+        <p class="ann-name"><span id="annName"></span><span class="ann-san">さん</span></p>
+      </div>
+      <p class="ann-chips"><span class="num" id="annChips">0</span><span class="ann-unit">枚</span></p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/display.js"></script>
+</body>
+</html>

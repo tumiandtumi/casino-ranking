@@ -1,0 +1,92 @@
+/*
+ * 3画面共通のデザインシステム
+ *
+ * 色   ：深緑（主）＋ アイボリー（文字）＋ 金・銀・銅（順位だけ）
+ *        金は「1位」「選択中」など本当に大事な所にだけ使う
+ * 書体 ：明朝（Shippori Mincho）… ブランド名と大見出しだけ
+ *        ゴシック（Zen Kaku Gothic New）… 名前・ナビ・本文
+ *        数字（Manrope）… 等幅数字で桁をそろえる
+ * 動き ：短いフェードと小さな移動だけ
+ */
+:root {
+  --green: #12372b;
+  --green-deep: #0c281f;
+  --green-raise: #194538;
+  --ivory: #f1ebdc;
+  --ivory-2: rgba(241, 235, 220, 0.78);   /* 補助文字（読める濃さ） */
+  --ivory-3: rgba(241, 235, 220, 0.52);   /* さらに控えめ */
+  --line: rgba(241, 235, 220, 0.12);
+  --line-strong: rgba(241, 235, 220, 0.24);
+
+  --gold: #cfae66;
+  --silver: #c5cacc;
+  --bronze: #c18f67;
+  --metal-gold: linear-gradient(150deg, #ecd9a4 0%, #cfae66 45%, #a8873e 100%);
+  --metal-silver: linear-gradient(150deg, #f1f3f3 0%, #c5cacc 45%, #959ca0 100%);
+  --metal-bronze: linear-gradient(150deg, #e8c3a2 0%, #c18f67 45%, #8f5e3c 100%);
+
+  /* 状態を表す色（文字・小さな点だけに使う） */
+  --ok: #8fd0a6;
+  --warn: #e2b05e;
+  --error: #f0a8a2;
+  --danger: #c4545a;     /* 取り消しボタンの枠など */
+
+  --mincho: 'Shippori Mincho', 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', serif;
+  --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', system-ui, sans-serif;
+  --num: 'Manrope', 'Zen Kaku Gothic New', 'Segoe UI', system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* フェルトのごく弱い質感 */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "palt" 1;      /* 日本語の詰め組み */
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.felt-surface {
+  background-color: var(--green);
+  background-image: var(--grain);
+}
+
+.num {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.01em;
+}
+
+/* 順位の印（金・銀・銅は質感だけで表す） */
+.medal {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  font-family: var(--num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green-deep);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.medal.m1 { background: var(--metal-gold); }
+.medal.m2 { background: var(--metal-silver); }
+.medal.m3 { background: var(--metal-bronze); }
+.medal.is-empty { background: transparent; color: var(--ivory-3); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

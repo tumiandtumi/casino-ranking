@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ランキング管理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%2312372b%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225.5%22 fill=%22%23cfae66%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+  <header class="adm-head">
+    <h1 class="adm-title">ランキング管理</h1>
+    <div class="adm-head-actions" id="headActions" hidden>
+      <a class="head-link" href="display.html" target="_blank" rel="noopener">表示画面を開く</a>
+      <button type="button" class="head-link" id="logoutBtn">ログアウト</button>
+    </div>
+  </header>
+
+  <main class="adm-main">
+    <section class="login" id="login" hidden>
+      <h2>管理者用の合言葉</h2>
+      <p>記録の枚数の修正、取り消し、元に戻すができます。</p>
+      <form id="loginForm" novalidate>
+        <input class="input" id="adminPass" type="password" autocomplete="current-password" placeholder="合言葉" aria-label="合言葉">
+        <button class="button primary" type="submit" id="loginBtn">ログイン</button>
+      </form>
+      <p class="err" id="loginErr"></p>
+      <p class="demo-note" id="demoNote" hidden>お試しモードです。どんな合言葉でも入れます。</p>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="summary" id="summary"></div>
+
+      <div class="filters">
+        <input class="input search" id="fName" type="search" placeholder="名前で絞り込み" aria-label="名前で絞り込み">
+        <select class="input" id="fGenre" aria-label="部門で絞り込み">
+          <option value="">すべての部門</option>
+          <option value="max">最高額</option>
+          <option value="blackjack">ブラックジャック</option>
+          <option value="roulette">ルーレット</option>
+          <option value="poker">ポーカー</option>
+        </select>
+        <label class="check"><input type="checkbox" id="fVoid"> 取り消した記録も表示</label>
+        <button type="button" class="button" id="reloadBtn">最新にする</button>
+        <span class="loaded" id="loadedAt"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="records">
+          <thead>
+            <tr><th scope="col">登録日時</th><th scope="col">名前</th><th scope="col">部門</th><th scope="col" class="num">枚数</th><th scope="col">状態</th><th scope="col"><span class="visually-hidden">操作</span></th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>条件に合う記録はありません。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="confirm" id="confirmDlg">
+    <form method="dialog">
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgText"></p>
+      <div class="dlg-actions">
+        <button class="button" value="cancel">やめる</button>
+        <button class="button danger" value="ok" id="dlgOk"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
